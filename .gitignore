@@ -1,0 +1,4 @@
+backend/.env
+backend/node_modules/
+database-backups/
+dawar_clinic_db*
