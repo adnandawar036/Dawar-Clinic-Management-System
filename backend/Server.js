@@ -1,11 +1,14 @@
+// Load environment variables first
 require("dotenv").config();
 
+// Import required modules
 const express = require("express");
 const cors = require("cors");
 const bcrypt = require("bcryptjs");
 const jwt = require("jsonwebtoken");
 const pool = require("./db");
 
+// Create Express application
 const app = express();
 const PORT = process.env.PORT || 3000;
 
@@ -1478,6 +1481,33 @@ app.put("/api/settings", async (req, res) => {
             message: "Failed to update clinic settings"
         });
     }
+});
+// Handle unknown routes
+app.use((req, res, next) => {
+    const error = new Error("Route not found");
+    error.statusCode = 404;
+    next(error);
+});
+
+// Centralized Error Handling Middleware
+app.use((err, req, res, next) => {
+    if (res.headersSent) {
+        return next(err);
+    }
+
+    console.error("Central Error:", err.message);
+
+    const statusCode =
+        err.statusCode >= 400 && err.statusCode < 600
+            ? err.statusCode
+            : 500;
+
+    res.status(statusCode).json({
+        success: false,
+        message: statusCode === 500
+            ? "Internal Server Error"
+            : err.message
+    });
 });
 
 // Start Server
