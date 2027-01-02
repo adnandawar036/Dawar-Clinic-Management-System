@@ -161,7 +161,7 @@ async function loadDashboardStats() {
     if (!document.getElementById("totalPatients")) return;
 
     try {
-        const response = await fetch("http://localhost:3001/api/dashboard-stats");
+        const response = await fetch("https://dawar-clinic-backend-dunpkafw6-adnan-ahmad.vercel.app/api/dashboard-stats");
         if (!response.ok) throw new Error("Failed to load dashboard data");
 
         const data = await response.json();
@@ -181,7 +181,7 @@ async function loadPatients() {
     if (!tableBody) return;
 
     try {
-        const response = await fetch("http://localhost:3001/api/patients");
+        const response = await fetch("https://dawar-clinic-backend-dunpkafw6-adnan-ahmad.vercel.app/api/patients");
         if (!response.ok) throw new Error("Failed to load patients");
 
         const patients = await response.json();
@@ -237,7 +237,7 @@ async function loadDoctors() {
     if (!tableBody) return;
 
     try {
-        const response = await fetch("http://localhost:3001/api/doctors");
+        const response = await fetch("https://dawar-clinic-backend-dunpkafw6-adnan-ahmad.vercel.app/api/doctors");
         if (!response.ok) throw new Error("Failed to load doctors");
 
         const doctors = await response.json();
@@ -293,7 +293,7 @@ async function loadDepartments() {
     if (!tableBody) return;
 
     try {
-        const response = await fetch("http://localhost:3001/api/departments");
+        const response = await fetch("https://dawar-clinic-backend-dunpkafw6-adnan-ahmad.vercel.app/api/departments");
         if (!response.ok) throw new Error("Failed to load departments");
 
         const departments = await response.json();
@@ -347,7 +347,7 @@ async function loadDoctorDepartmentOptions() {
     if (!select) return;
 
     try {
-        const response = await fetch("http://localhost:3001/api/departments");
+        const response = await fetch("https://dawar-clinic-backend-dunpkafw6-adnan-ahmad.vercel.app/api/departments");
         if (!response.ok) throw new Error("Failed to load departments");
 
         const departments = await response.json();
@@ -372,7 +372,7 @@ async function loadAppointments() {
     if (!tableBody) return;
 
     try {
-        const response = await fetch("http://localhost:3001/api/appointments");
+        const response = await fetch("https://dawar-clinic-backend-dunpkafw6-adnan-ahmad.vercel.app/api/appointments");
         if (!response.ok) throw new Error("Failed to load appointments");
 
         const appointments = await response.json();
@@ -456,8 +456,8 @@ async function loadAppointmentOptions() {
 
     try {
         const [patientResponse, doctorResponse] = await Promise.all([
-            fetch("http://localhost:3001/api/patients"),
-            fetch("http://localhost:3001/api/doctors")
+            fetch("https://dawar-clinic-backend-dunpkafw6-adnan-ahmad.vercel.app/api/patients"),
+            fetch("https://dawar-clinic-backend-dunpkafw6-adnan-ahmad.vercel.app/api/doctors")
         ]);
 
         if (!patientResponse.ok || !doctorResponse.ok) {
@@ -496,7 +496,7 @@ async function loadMedicalRecords() {
     if (!tableBody) return;
 
     try {
-        const response = await fetch("http://localhost:3001/api/medical-records");
+        const response = await fetch("https://dawar-clinic-backend-dunpkafw6-adnan-ahmad.vercel.app/api/medical-records");
         if (!response.ok) throw new Error("Failed to load medical records");
 
         const records = await response.json();
@@ -582,8 +582,8 @@ async function loadMedicalRecordOptions() {
 
     try {
         const [patientResponse, doctorResponse] = await Promise.all([
-            fetch("http://localhost:3001/api/patients"),
-            fetch("http://localhost:3001/api/doctors")
+            fetch("https://dawar-clinic-backend-dunpkafw6-adnan-ahmad.vercel.app/api/patients"),
+            fetch("https://dawar-clinic-backend-dunpkafw6-adnan-ahmad.vercel.app/api/doctors")
         ]);
 
         if (!patientResponse.ok || !doctorResponse.ok) {
@@ -670,8 +670,8 @@ if (patientForm) {
             };
 
             const url = editingPatientId !== null
-                ? `http://localhost:3001/api/patients/${editingPatientId}`
-                : "http://localhost:3001/api/patients";
+                ? `https://dawar-clinic-backend-dunpkafw6-adnan-ahmad.vercel.app/api/patients/${editingPatientId}`
+                : "https://dawar-clinic-backend-dunpkafw6-adnan-ahmad.vercel.app/api/patients";
 
             const response = await fetch(url, {
                 method: editingPatientId !== null ? "PUT" : "POST",
@@ -726,7 +726,7 @@ if (patientsTableBody) {
             if (!confirm("Are you sure you want to delete this patient?")) return;
 
             try {
-                const response = await fetch(`http://localhost:3001/api/patients/${patientId}`, {
+                const response = await fetch(`https://dawar-clinic-backend-dunpkafw6-adnan-ahmad.vercel.app/api/patients/${patientId}`, {
                     method: "DELETE"
                 });
 
@@ -789,8 +789,8 @@ if (doctorForm) {
             };
 
             const url = editingDoctorId !== null
-                ? `http://localhost:3001/api/doctors/${editingDoctorId}`
-                : "http://localhost:3001/api/doctors";
+                ? `https://dawar-clinic-backend-dunpkafw6-adnan-ahmad.vercel.app/api/doctors/${editingDoctorId}`
+                : "https://dawar-clinic-backend-dunpkafw6-adnan-ahmad.vercel.app/api/doctors";
 
             const response = await fetch(url, {
                 method: editingDoctorId !== null ? "PUT" : "POST",
@@ -845,7 +845,7 @@ if (doctorsTableBody) {
             if (!confirm("Are you sure you want to delete this doctor?")) return;
 
             try {
-                const response = await fetch(`http://localhost:3001/api/doctors/${doctorId}`, {
+                const response = await fetch(`https://dawar-clinic-backend-dunpkafw6-adnan-ahmad.vercel.app/api/doctors/${doctorId}`, {
                     method: "DELETE"
                 });
 
@@ -904,8 +904,8 @@ if (departmentForm) {
             };
 
             const url = editingDepartmentId !== null
-                ? `http://localhost:3001/api/departments/${editingDepartmentId}`
-                : "http://localhost:3001/api/departments";
+                ? `https://dawar-clinic-backend-dunpkafw6-adnan-ahmad.vercel.app/api/departments/${editingDepartmentId}`
+                : "https://dawar-clinic-backend-dunpkafw6-adnan-ahmad.vercel.app/api/departments";
 
             const response = await fetch(url, {
                 method: editingDepartmentId !== null ? "PUT" : "POST",
@@ -958,7 +958,7 @@ if (departmentsTableBody) {
             if (!confirm("Are you sure you want to delete this department?")) return;
 
             try {
-                const response = await fetch(`http://localhost:3001/api/departments/${departmentId}`, {
+                const response = await fetch(`https://dawar-clinic-backend-dunpkafw6-adnan-ahmad.vercel.app/api/departments/${departmentId}`, {
                     method: "DELETE"
                 });
 
@@ -1023,8 +1023,8 @@ if (appointmentForm) {
             };
 
             const url = editingAppointmentId !== null
-                ? `http://localhost:3001/api/appointments/${editingAppointmentId}`
-                : "http://localhost:3001/api/appointments";
+                ? `https://dawar-clinic-backend-dunpkafw6-adnan-ahmad.vercel.app/api/appointments/${editingAppointmentId}`
+                : "https://dawar-clinic-backend-dunpkafw6-adnan-ahmad.vercel.app/api/appointments";
 
             const response = await fetch(url, {
                 method: editingAppointmentId !== null ? "PUT" : "POST",
@@ -1082,7 +1082,7 @@ if (appointmentsTableBody) {
             if (!confirm("Are you sure you want to delete this appointment?")) return;
 
             try {
-                const response = await fetch(`http://localhost:3001/api/appointments/${appointmentId}`, {
+                const response = await fetch(`https://dawar-clinic-backend-dunpkafw6-adnan-ahmad.vercel.app/api/appointments/${appointmentId}`, {
                     method: "DELETE"
                 });
 
@@ -1148,8 +1148,8 @@ if (medicalRecordForm) {
 
         try {
             const url = editingMedicalRecordId !== null
-                ? `http://localhost:3001/api/medical-records/${editingMedicalRecordId}`
-                : "http://localhost:3001/api/medical-records";
+                ? `https://dawar-clinic-backend-dunpkafw6-adnan-ahmad.vercel.app/api/medical-records/${editingMedicalRecordId}`
+                : "https://dawar-clinic-backend-dunpkafw6-adnan-ahmad.vercel.app/api/medical-records";
 
             const response = await fetch(url, {
                 method: editingMedicalRecordId !== null ? "PUT" : "POST",
@@ -1212,7 +1212,7 @@ if (medicalRecordsTableBody) {
 
             try {
                 const response = await fetch(
-                    `http://localhost:3001/api/medical-records/${recordId}`,
+                    `https://dawar-clinic-backend-dunpkafw6-adnan-ahmad.vercel.app/api/medical-records/${recordId}`,
                     { method: "DELETE" }
                 );
 
@@ -1235,7 +1235,7 @@ async function loadBills() {
     if (!tableBody) return;
 
     try {
-        const response = await fetch("http://localhost:3001/api/bills");
+        const response = await fetch("https://dawar-clinic-backend-dunpkafw6-adnan-ahmad.vercel.app/api/bills");
         if (!response.ok) throw new Error("Failed to load bills");
 
         const bills = await response.json();
@@ -1317,9 +1317,9 @@ async function loadBillOptions() {
 
     try {
         const [patientResponse, doctorResponse, recordResponse] = await Promise.all([
-            fetch("http://localhost:3001/api/patients"),
-            fetch("http://localhost:3001/api/doctors"),
-            fetch("http://localhost:3001/api/medical-records")
+            fetch("https://dawar-clinic-backend-dunpkafw6-adnan-ahmad.vercel.app/api/patients"),
+            fetch("https://dawar-clinic-backend-dunpkafw6-adnan-ahmad.vercel.app/api/doctors"),
+            fetch("https://dawar-clinic-backend-dunpkafw6-adnan-ahmad.vercel.app/api/medical-records")
         ]);
 
         if (!patientResponse.ok || !doctorResponse.ok || !recordResponse.ok) {
@@ -1441,8 +1441,8 @@ if (billForm) {
 
         try {
             const url = editingBillId !== null
-                ? `http://localhost:3001/api/bills/${editingBillId}`
-                : "http://localhost:3001/api/bills";
+                ? `https://dawar-clinic-backend-dunpkafw6-adnan-ahmad.vercel.app/api/bills/${editingBillId}`
+                : "https://dawar-clinic-backend-dunpkafw6-adnan-ahmad.vercel.app/api/bills";
 
             const response = await fetch(url, {
                 method: editingBillId !== null ? "PUT" : "POST",
@@ -1516,7 +1516,7 @@ if (billsTableBody) {
 
             try {
                 const response = await fetch(
-                    `http://localhost:3001/api/bills/${billId}`,
+                    `https://dawar-clinic-backend-dunpkafw6-adnan-ahmad.vercel.app/api/bills/${billId}`,
                     { method: "DELETE" }
                 );
 
@@ -1547,7 +1547,7 @@ async function loadReports() {
     const message = document.getElementById("reportsMessage");
 
     try {
-        const response = await fetch("http://localhost:3001/api/reports/summary");
+        const response = await fetch("https://dawar-clinic-backend-dunpkafw6-adnan-ahmad.vercel.app/api/reports/summary");
 
         if (!response.ok) {
             throw new Error("Failed to load summary");
@@ -1567,7 +1567,7 @@ async function loadReports() {
             "Rs. " + Number(data.outstanding_balance).toLocaleString("en-PK");
 
         const revenueResponse = await fetch(
-            "http://localhost:3001/api/reports/monthly-revenue"
+            "https://dawar-clinic-backend-dunpkafw6-adnan-ahmad.vercel.app/api/reports/monthly-revenue"
         );
 
         if (!revenueResponse.ok) {
@@ -1620,7 +1620,7 @@ async function loadAdminProfile() {
     const message = document.getElementById("adminProfileMessage");
 
     try {
-        const response = await fetch("http://localhost:3001/api/admin/profile");
+        const response = await fetch("https://dawar-clinic-backend-dunpkafw6-adnan-ahmad.vercel.app/api/admin/profile");
         const data = await response.json();
 
         if (!response.ok) {
@@ -1657,7 +1657,7 @@ if (adminProfilePageForm) {
 
         try {
             const response = await fetch(
-                "http://localhost:3001/api/admin/profile",
+                "https://dawar-clinic-backend-dunpkafw6-adnan-ahmad.vercel.app/api/admin/profile",
                 {
                     method: "PUT",
                     headers: {
@@ -1725,7 +1725,7 @@ if (changePasswordForm) {
 
         try {
             const response = await fetch(
-                "http://localhost:3001/api/admin/change-password",
+                "https://dawar-clinic-backend-dunpkafw6-adnan-ahmad.vercel.app/api/admin/change-password",
                 {
                     method: "PUT",
                     headers: {
@@ -1763,7 +1763,7 @@ if (settingsForm) {
     // Load Clinic Settings
     async function loadClinicSettings() {
         try {
-            const response = await fetch("http://localhost:3001/api/settings");
+            const response = await fetch("https://dawar-clinic-backend-dunpkafw6-adnan-ahmad.vercel.app/api/settings");
 
             const result = await response.json();
 
@@ -1797,7 +1797,7 @@ if (settingsForm) {
         };
 
         try {
-            const response = await fetch("http://localhost:3001/api/settings", {
+            const response = await fetch("https://dawar-clinic-backend-dunpkafw6-adnan-ahmad.vercel.app/api/settings", {
                 method: "PUT",
                 headers: {
                     "Content-Type": "application/json"
