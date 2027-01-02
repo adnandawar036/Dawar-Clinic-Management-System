@@ -1,3 +1,43 @@
+/* Mobile navigation menu */
+(function initializeMobileNavigation() {
+    const menuToggle = document.getElementById("menuToggle");
+    const sidebarNav = document.getElementById("sidebarNav");
+
+    if (!menuToggle || !sidebarNav) return;
+
+    function closeMenu() {
+        sidebarNav.classList.remove("is-open");
+        menuToggle.setAttribute("aria-expanded", "false");
+        menuToggle.setAttribute("aria-label", "Open navigation menu");
+    }
+
+    menuToggle.addEventListener("click", function () {
+        const isOpen = sidebarNav.classList.toggle("is-open");
+        menuToggle.setAttribute("aria-expanded", String(isOpen));
+        menuToggle.setAttribute(
+            "aria-label",
+            isOpen ? "Close navigation menu" : "Open navigation menu"
+        );
+    });
+
+    sidebarNav.addEventListener("click", function (event) {
+        if (
+            event.target.closest("a") &&
+            window.matchMedia("(max-width: 768px)").matches
+        ) {
+            closeMenu();
+        }
+    });
+
+    document.addEventListener("keydown", function (event) {
+        if (event.key === "Escape") closeMenu();
+    });
+
+    window.addEventListener("resize", function () {
+        if (window.innerWidth > 768) closeMenu();
+    });
+})();
+
 const IDLE_TIMEOUT = 10 * 60 * 1000;
 const ACTIVITY_KEY = "dawarLastActivity";
 const LOGIN_PAGE = "login.html";
