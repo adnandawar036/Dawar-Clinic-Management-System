@@ -9,7 +9,7 @@ loginForm.addEventListener("submit", async function(event) {
     const message = document.getElementById("loginMessage");
 
     try {
-        const response = await fetch("https://dawar-clinic-backend-dunpkafw6-adnan-ahmad.vercel.app/api/auth/login", {
+        const response = await fetch("https://dawar-clinic-backend.vercel.app/api/auth/login", {
             method: "POST",
             headers: {
                 "Content-Type": "application/json"
