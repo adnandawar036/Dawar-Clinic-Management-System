@@ -617,3 +617,326 @@ body {
     }
 }
 
+/* Mobile-first navigation and layout refinements */
+.menu-toggle {
+    display: none;
+}
+
+@media (max-width: 768px) {
+    html,
+    body {
+        width: 100%;
+        max-width: 100%;
+        overflow-x: hidden;
+    }
+
+    .sidebar {
+        position: relative;
+        top: auto;
+        left: auto;
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        height: auto;
+        min-height: 0;
+        max-height: none;
+        padding: 16px;
+        overflow: visible;
+        border-right: 0;
+        border-bottom: 1px solid #263247;
+    }
+
+    .sidebar .logo,
+    .sidebar > h3 {
+        max-width: calc(100% - 64px);
+        margin: 0;
+        padding-right: 8px;
+    }
+
+    .sidebar .logo h2 {
+        margin: 0;
+        font-size: 24px;
+        line-height: 1.2;
+    }
+
+    .sidebar .logo p {
+        margin: 4px 0 0;
+    }
+
+    .menu-toggle {
+        display: flex;
+        position: absolute;
+        top: 16px;
+        right: 16px;
+        width: 46px;
+        height: 42px;
+        padding: 9px 10px;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 5px;
+        background: #1e293b;
+        border: 1px solid #475569;
+        border-radius: 9px;
+        cursor: pointer;
+        z-index: 1100;
+    }
+
+    .menu-toggle span {
+        display: block;
+        width: 23px;
+        height: 2px;
+        flex: 0 0 2px;
+        background: #ffffff;
+        border-radius: 2px;
+        transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+
+    .menu-toggle[aria-expanded="true"] span:first-child {
+        transform: translateY(7px) rotate(45deg);
+    }
+
+    .menu-toggle[aria-expanded="true"] span:nth-child(2) {
+        opacity: 0;
+    }
+
+    .menu-toggle[aria-expanded="true"] span:last-child {
+        transform: translateY(-7px) rotate(-45deg);
+    }
+
+    .sidebar nav,
+    .sidebar nav#sidebarNav {
+        display: none;
+        width: 100%;
+        margin: 16px 0 0;
+        padding: 12px;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+        background: #0f172a;
+        border: 1px solid #263247;
+        border-radius: 12px;
+    }
+
+    .sidebar nav.is-open,
+    .sidebar nav#sidebarNav.is-open {
+        display: grid;
+    }
+
+    .sidebar nav a {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 0;
+        min-height: 42px;
+        padding: 10px 8px;
+        font-size: 13px;
+        line-height: 1.35;
+        text-align: center;
+        overflow-wrap: anywhere;
+    }
+
+    .admin-info {
+        margin-top: 14px;
+        padding: 10px 12px;
+    }
+
+    .main-content {
+        width: 100%;
+        min-width: 0;
+        min-height: 0;
+        margin: 0;
+        padding: 20px 14px;
+        overflow-x: clip;
+    }
+
+    .topbar {
+        display: flex;
+        width: 100%;
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 12px;
+        margin-bottom: 22px;
+    }
+
+    .topbar h1 {
+        max-width: 100%;
+        font-size: clamp(21px, 5vw, 26px);
+        line-height: 1.3;
+        overflow-wrap: anywhere;
+    }
+
+    .topbar p {
+        max-width: 100%;
+        margin-top: 6px;
+        font-size: 13px;
+        line-height: 1.5;
+        overflow-wrap: anywhere;
+    }
+
+    .topbar .btn,
+    .section-header .btn,
+    form .btn {
+        max-width: 100%;
+        min-height: 42px;
+        white-space: normal;
+    }
+
+    .stats-container {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+        margin-bottom: 20px;
+    }
+
+    .stat-card,
+    .report-card {
+        min-width: 0;
+        padding: 15px 12px;
+    }
+
+    .stat-card h5 {
+        font-size: 12px;
+        line-height: 1.4;
+        overflow-wrap: anywhere;
+    }
+
+    .stat-card h2 {
+        font-size: clamp(20px, 5vw, 25px);
+        overflow-wrap: anywhere;
+    }
+
+    .report-cards {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .report-card h2 {
+        font-size: clamp(18px, 4.5vw, 22px);
+        overflow-wrap: anywhere;
+    }
+
+    .appointments-section,
+    .main-content > .card {
+        width: 100%;
+        min-width: 0;
+        padding: 16px 12px;
+        overflow: hidden;
+    }
+
+    .section-header {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .appointments-section .table,
+    .main-content > .table {
+        display: block;
+        width: 100%;
+        max-width: 100%;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        white-space: nowrap;
+    }
+
+    .appointments-section .table th,
+    .appointments-section .table td,
+    .main-content > .table th,
+    .main-content > .table td {
+        padding: 10px 9px;
+        font-size: 13px;
+    }
+
+    .main-content form,
+    .main-content .form-control,
+    .main-content .form-select,
+    .main-content textarea,
+    .main-content input,
+    .main-content select {
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+    }
+
+    .main-content .row {
+        margin-right: 0;
+        margin-left: 0;
+    }
+
+    .main-content [class*="col-"] {
+        min-width: 0;
+    }
+
+    .main-content .card {
+        max-width: 100%;
+    }
+}
+
+@media (max-width: 480px) {
+    .sidebar {
+        padding: 14px 12px;
+    }
+
+    .menu-toggle {
+        top: 13px;
+        right: 12px;
+    }
+
+    .sidebar nav,
+    .sidebar nav#sidebarNav {
+        gap: 7px;
+        padding: 10px;
+    }
+
+    .sidebar nav a {
+        padding: 9px 6px;
+        font-size: 12px;
+    }
+
+    .main-content {
+        padding: 16px 10px;
+    }
+
+    .topbar h1 {
+        font-size: 21px;
+    }
+
+    .appointments-section {
+        padding: 14px 10px;
+    }
+
+    .stat-card,
+    .report-card {
+        padding: 13px 10px;
+    }
+
+    .stat-card h2 {
+        font-size: 20px;
+    }
+
+    .report-card h3 {
+        font-size: 13px;
+    }
+
+    .report-card h2 {
+        font-size: 18px;
+    }
+}
+
+@media (max-width: 350px) {
+    .sidebar nav,
+    .sidebar nav#sidebarNav {
+        grid-template-columns: 1fr;
+    }
+
+    .stats-container,
+    .report-cards {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .menu-toggle span {
+        transition: none;
+    }
+}
+
